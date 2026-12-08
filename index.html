@@ -208,23 +208,76 @@ html,body{height:auto;min-height:100%;overflow:auto}
 .hero{white-space:nowrap;font-size:clamp(60px,6.2vw,96px)}
 .uid{white-space:nowrap}
 .rows{max-height:calc(100vh - 230px)}
-@media (max-width:1400px){
-  .app{min-height:100vh}
-  .grid{grid-template-columns:1fr 1fr 340px;grid-template-rows:auto auto auto}
-  .a{grid-column:1/3;min-height:360px} .b{grid-column:3;grid-row:1/3;min-height:640px} .c{grid-column:1/3} .d{grid-column:1/4;min-height:280px}
+
+/* ---------- layout v2 (2026-12-08): top tabs, title row, 8/4 bento; the list sits beside the open unit ---------- */
+.app{display:flex;flex-direction:column;height:max(100vh,880px);min-height:0;padding:0 var(--s7) var(--s6)}
+.topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px}
+.topbar .brand{height:auto}
+.tabs{display:flex;gap:2px;padding:4px;border-radius:12px;background:var(--fill)}
+.tabs a{display:flex;align-items:center;gap:var(--s2);height:36px;padding:0 var(--s4);border-radius:8px;font-size:var(--t-sm);font-weight:500;color:var(--muted);text-decoration:none;transition:background .2s,color .2s}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{background:var(--fill2);color:var(--ink)}
+.tabs a .n{font-size:var(--t-sm);color:var(--muted);font-weight:500}
+.who{justify-self:end;display:flex;align-items:center;gap:var(--s4)}
+.who .reset{margin:0;align-self:center;font-size:var(--t-sm)}
+.who i{width:36px;height:36px;border-radius:50%;background:var(--fill2);display:grid;place-items:center;font-style:normal;font-size:var(--t-sm);font-weight:600}
+.titlerow{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s5);padding:var(--s3) 0 var(--s5)}
+.titlerow h1{font-size:48px;font-weight:600;letter-spacing:-.045em;line-height:.95}
+.pm{margin-top:var(--s3);font-size:var(--t-md);color:var(--muted)}
+.pm b{color:var(--ink);font-weight:600}
+.cta{height:46px;padding:0 var(--s6);font-size:var(--t-md);transition:filter .2s,transform .1s}
+.cta:hover{filter:brightness(1.08)} .cta:active,.btn:active{transform:translateY(1px)}
+.btn{transition:filter .2s,transform .1s}
+.grid{flex:1;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,.94fr) minmax(0,1.06fr);gap:var(--s4);min-height:0}
+.a{grid-column:1/9;grid-row:1} .d{grid-column:9/13;grid-row:1} .c{grid-column:1/9;grid-row:2} .pk{grid-column:9/13;grid-row:2}
+.list{flex:1}
+.main2{display:flex;flex-direction:column;flex:1;min-height:0}
+.rows{max-height:calc(100vh - 260px)}
+
+/* pace: the one solid card, lime ground, ink bars */
+.panel.d{background:var(--sold);color:var(--on-sold);backdrop-filter:none;-webkit-backdrop-filter:none}
+.panel.d::before{display:none}
+.d .lbl{color:var(--on-sold)}
+.d .pace{gap:6px;align-items:end}
+.d .wk{height:var(--h);min-height:14px}
+.d .wk i{flex:1 1 0;min-height:0}
+.d .wk i{background:var(--on-sold);height:auto;border-radius:2px}
+.d .wk.f i{background:rgba(11,13,6,.22)}
+.d .pnote{margin-top:var(--s5);align-items:flex-end}
+.d .pnote .k{color:rgba(11,13,6,.68)}
+.d .pnote .v{font-size:var(--t-xl);letter-spacing:-.03em}
+.d .pnote .v .dim{color:rgba(11,13,6,.6)}
+
+/* units picker: filter + rows, reserved run down their hold */
+.pk{display:flex;flex-direction:column;min-height:0}
+.kf{display:flex;gap:2px;padding:4px;margin-top:var(--s4);border-radius:12px;background:var(--fill)}
+.kf button{flex:1;height:34px;border-radius:8px;font-size:var(--t-sm);font-weight:500;color:var(--muted);transition:background .2s,color .2s}
+.kf button:hover{color:var(--ink)} .kf button.on{background:var(--fill2);color:var(--ink)}
+.kl{flex:1;min-height:0;overflow:auto;-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent);padding-bottom:40px!important;margin:var(--s3) calc(var(--s2) * -1) 0;padding:0 var(--s2)}
+.ki{display:grid;grid-template-columns:1fr auto;gap:2px var(--s4);align-items:baseline;width:100%;padding:var(--s3);border-radius:var(--r-ctl);text-align:left;transition:background .2s}
+.ki:hover{background:var(--fill)} .ki.on{background:var(--fill2)}
+.ki b{font-size:var(--t-md);font-weight:600}
+.ki .r{font-size:var(--t-md);font-weight:600;text-align:right}
+.ki .m{font-size:var(--t-sm);color:var(--muted)}
+.ki .s{font-size:var(--t-sm);color:var(--muted);text-align:right}
+.ki .s.res{color:var(--reserved)}
+.ki .bar{grid-column:1/3;height:3px;margin-top:var(--s2);border-radius:2px;background:var(--fill2);overflow:hidden}
+.ki .bar i{display:block;height:100%;background:var(--reserved);border-radius:2px}
+.kempty{padding:var(--s5) var(--s3);font-size:var(--t-md);color:var(--muted)}
+
+@media (max-width:1180px){
+  .app{height:auto;padding:0 var(--s5) var(--s6)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
+  .a,.c{grid-column:1/3;grid-row:auto} .d,.pk{grid-column:auto;grid-row:auto} .pk{height:440px} .d{min-height:340px}
   .a .body{flex-wrap:wrap;gap:var(--s5);margin-top:var(--s5)} .stats{gap:var(--s6)} .stat .v{font-size:22px}
   .plan{max-width:260px;justify-self:end}
 }
-@media (max-width:900px){
-  .app{grid-template-columns:minmax(0,1fr)}
-  .side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--s3);padding:var(--s4)}
-  .nav{flex-direction:row;margin-left:auto} .nav a{height:36px;padding:0 var(--s3);font-size:var(--t-sm)} .nav a svg{display:none}
-  .side .foot{margin:0;flex-direction:row;align-items:center;justify-content:space-between;width:100%}
-  .proj{display:flex!important;gap:var(--s2);align-items:baseline} .proj small{display:none} .proj b{margin:0} .reset{margin:0}
-  .main{padding:0 var(--s4) var(--s6);grid-template-rows:56px auto}
-  .top h1{font-size:var(--t-lg)}
-  .grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
-  .a,.b,.c,.d{grid-column:1;grid-row:auto} .b{min-height:560px} .a{min-height:0}
+@media (max-width:760px){
+  .app{padding:0 var(--s4) var(--s6)}
+  .topbar{grid-template-columns:1fr auto;height:auto;padding:var(--s4) 0;gap:var(--s3)}
+  .tabs{grid-column:1/3;grid-row:2;justify-self:stretch} .tabs a{flex:1;justify-content:center;padding:0 var(--s2)}
+  .titlerow{flex-direction:column;align-items:stretch;padding:var(--s3) 0 var(--s5)} .titlerow h1{font-size:40px} .cta{width:100%}
+  .grid{grid-template-columns:minmax(0,1fr)} .a,.c,.d,.pk{grid-column:1}
   .panel{padding:var(--s5)} .stats{grid-template-columns:repeat(2,auto);gap:var(--s4) var(--s6)} .ruler .cells{gap:2px;height:40px}
   .c{grid-template-columns:minmax(0,1fr);grid-template-rows:auto} .c .hd,.acts{grid-column:1} .plan{grid-column:1;grid-row:auto;max-width:300px;justify-self:start;margin-top:var(--s5)}
   .row{grid-template-columns:1.3fr 1fr 1fr;height:48px;font-size:var(--t-sm)} .row>:nth-child(n+4){display:none} .row>:nth-child(5){display:block;text-align:right}
@@ -236,34 +289,24 @@ html,body{height:auto;min-height:100%;overflow:auto}
 <div class="bg"><img src="assets/building.jpg" alt=""><div class="tint"></div><div class="fade"></div></div>
 
 <div class="app">
-  <aside class="side">
+  <header class="topbar">
     <div class="brand">
       <svg viewBox="0 0 527 225.63" fill="currentColor" aria-hidden="true"><path d="M516.44,7.17l-77.71,50.43-47.26,30.67h0c-67.67,45.79-135.35,91.58-203.02,137.36h153.5l96.78-62.81v62.81h88.27V.32l-10.56,6.85Z"/><path d="M339.23,0H.17V2.76c-.06,74.29-.11,148.58-.17,222.87,29.49-19.54,58.98-39.09,88.47-58.63,0-26.29-.01-52.58-.02-78.87,39.44-.06,78.89-.12,118.33-.18C250.93,58.63,295.08,29.32,339.23,0Z"/></svg>
       <b>Zellap</b>
     </div>
-    <nav class="nav">
-      <a class="on" href="#"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="6" height="8" rx="2"/><rect x="11" y="3" width="6" height="5" rx="2"/><rect x="11" y="10" width="6" height="7" rx="2"/><circle cx="6" cy="15" r="1.6" fill="currentColor" stroke="none"/></svg>Pre-sales</a>
-      <a href="#"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="2.5" width="12" height="15" rx="2"/><circle cx="8" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="8" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="11" r="1" fill="currentColor" stroke="none"/><path d="M8.5 17.5v-3h3v3"/></svg>Units<span class="count">64</span></a>
-      <a href="#"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="7" r="3"/><path d="M2.5 16.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><circle cx="15.5" cy="6" r="1.3" fill="currentColor" stroke="none"/></svg>Buyers<span class="count">118</span></a>
-      <a href="#"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="14" height="14" rx="3"/><path d="M3 10h14M10 3v14"/><circle cx="13.5" cy="13.5" r="1.2" fill="currentColor" stroke="none"/></svg>Extras</a>
-      <a href="#"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 17.5V4h10"/><path d="M5 4l4 4M15 4v4"/><rect x="13" y="8" width="4" height="3" rx="1"/><path d="M2.5 17.5h8"/></svg>Construction</a>
+    <nav class="tabs" aria-label="Sections">
+      <a class="on" href="#dash">Pre-sales</a>
+      <a href="#units">Units <span class="n" id="nunits"></span></a>
+      <a href="#buyers">Buyers <span class="n" id="nbuyers"></span></a>
     </nav>
-    <div class="foot">
-      <div class="proj"><small>Project</small><b id="pname"></b><span id="pmeta"></span></div>
-      <button class="reset" id="reset">Reset demo data</button>
-      <div class="user"><i>IH</i><span>Ingrid H.</span></div>
-    </div>
-  </aside>
+    <div class="who"><button class="reset" id="reset">Reset demo data</button><i>IH</i></div>
+  </header>
 
-  <main class="main">
-    <header class="top">
-      <h1 id="vtitle">Pre-sales</h1>
-      <div class="seg"><button>Week</button><button class="on">Month</button><button>All</button></div>
-      <div class="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/><circle cx="9" cy="9" r="1" fill="currentColor" stroke="none"/></svg>Search unit or buyer</div>
-      <button class="ibtn" aria-label="Notifications"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 14V9a5 5 0 0110 0v5l1.5 1.5h-13z"/><circle cx="10" cy="17.5" r="1.2" fill="currentColor" stroke="none"/></svg></button>
+  <main class="main2">
+    <div class="titlerow">
+      <div><h1 id="vtitle">Pre-sales</h1><div class="pm"><b id="pname"></b> · <span id="pmeta"></span></div></div>
       <button class="cta" id="newres">New reservation</button>
-    </header>
-
+    </div>
     <section class="grid">
       <article class="panel a">
         <div class="hd"><div><div class="lbl">Sold toward bank threshold</div><div class="sub">The construction loan is released at 60 % sold</div></div></div>
@@ -286,12 +329,6 @@ html,body{height:auto;min-height:100%;overflow:auto}
         <div class="rlegend"><span><i class="sw" style="background:var(--sold)"></i>Sold 37</span><span><i class="sw" style="background:var(--reserved)"></i>Reserved 6</span><span><i class="sw" style="background:var(--avail)"></i>Available 21</span></div>
       </article>
 
-      <article class="panel b">
-        <div class="bhd"><div><div class="lbl" id="bname"></div><div class="sub">Lit windows are sold · width = m²</div></div><div class="k">Sold</div></div>
-        <div class="facade" id="facade"></div>
-        <div class="fnote"><span>Floors 1–4 sold out</span><span class="dim" id="topnote"></span></div>
-      </article>
-
       <article class="panel c" id="unit">
         <div class="hd"><div><div class="lbl">Selected unit</div></div></div>
         <div>
@@ -307,6 +344,12 @@ html,body{height:auto;min-height:100%;overflow:auto}
         </div>
         <div class="plan" id="plan"></div>
         <div class="acts"><button class="btn p" id="ubtn"></button><button class="btn" id="ubtn2"></button></div>
+      </article>
+
+      <article class="panel pk" id="picker">
+        <div class="hd"><div><div class="lbl">Units</div></div><div class="lbl num" id="kcount"></div></div>
+        <div class="kf" id="kf"></div>
+        <div class="kl" id="kl"></div>
       </article>
 
       <article class="panel d">
@@ -389,39 +432,22 @@ function cancelSale(u){if(u.st==="sold"){Object.assign(u,{st:"avail",buyer:"",ma
 function commit(){save();render()}
 function expire(){let ch=false;const now=Date.now();units.forEach(u=>{if(u.st==="res"&&u.exp&&u.exp<=now){Object.assign(u,{st:"avail",buyer:"",mail:"",exp:0,sent:false});ch=true}});if(ch)commit()}
 
-/* ---------------------------------------------------------------- facade */
-const fac=$("facade"),NS="http://www.w3.org/2000/svg";
-function el(t,at,parent){const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
-function drawFacade(){
-  fac.innerHTML="";const W=fac.clientWidth,Ht=fac.clientHeight;if(!W||!Ht)return;const svg=el("svg",{viewBox:`0 0 ${W} ${Ht}`},fac);
-  const L=24,R=W-40,roof=26,gH=Math.min(64,Ht*.11),fH=(Ht-roof-gH)/F,ink="var(--ink)";
-  el("rect",{x:R-(R-L)*.34,y:2,width:(R-L)*.22,height:roof-8,fill:ink,opacity:.08,rx:2},svg);
-  el("rect",{x:L-4,y:roof-4,width:R-L+8,height:4,fill:ink,opacity:.4,rx:1},svg);
-  for(let f=F;f>=1;f--){
-    const y=roof+(F-f)*fH,fl=units.filter(u=>u.f===f),tot=fl.reduce((a,u)=>a+u.m2,0);let x=L;
-    fl.forEach((u,i)=>{const w=(R-L)*u.m2/tot,g=el("g",{class:"bay"},svg);g.onclick=()=>pick(u.id);
-      if(i>0)el("rect",{x:x-1,y:y,width:2,height:fH,fill:ink,opacity:.14},g);
-      el("rect",{x:x,y:y,width:w,height:fH,fill:"transparent"},g);
-      const wy=y+5,wh=fH*.58,col=u.st==="sold"?"var(--sold)":u.st==="res"?"var(--reserved)":ink;
-      el("rect",{class:"win",x:x+4,y:wy,width:w-8,height:wh,rx:1.5,fill:col,opacity:u.st==="avail"?.07:1},g);
-      el("rect",{x:x+w/2-1,y:wy,width:2,height:wh,fill:"var(--bg)",opacity:u.st==="avail"?0:.35},g);
-      const by=y+fH*.72,bh=fH*.28-3;
-      el("rect",{x:x+2,y:by,width:w-4,height:2,fill:ink,opacity:.45},g);
-      for(let bx=x+6;bx<x+w-4;bx+=5)el("rect",{x:bx,y:by+2,width:1.2,height:bh,fill:ink,opacity:.16},g);
-      const on=u.id===selId;
-      el("rect",{x:x+1,y:y+1,width:w-2,height:fH-2,rx:3,fill:"none",stroke:ink,"stroke-width":2,opacity:on?1:0},g);
-      const t=el("text",{x:x+w/2,y:wy+wh-5,"text-anchor":"middle","font-size":9,fill:"var(--on-sold)",opacity:on&&u.st!=="avail"?1:0},g);t.textContent=u.id.split("-")[1];
-      x+=w});
-    el("rect",{x:L-4,y:y+fH-2,width:R-L+8,height:3,fill:ink,opacity:.35},svg);
-    const lb=el("text",{x:4,y:y+fH/2+4,"font-size":11,fill:"var(--faint)"},svg);lb.textContent=f;
-    const n=fl.filter(u=>u.st==="sold").length;
-    const ct=el("text",{x:W,y:y+fH/2+4,"text-anchor":"end","font-size":13,fill:n===K?"var(--sold)":"var(--muted)"},svg);ct.textContent=n+"/"+K;
-  }
-  const gy=roof+F*fH,gw=R-L;
-  for(let i=0;i<6;i++){const sx=L+i*gw/6;el("rect",{x:sx+3,y:gy+4,width:gw/6-6,height:gH-10,fill:ink,opacity:i===2||i===3?.16:.07,rx:1.5},svg)}
-  el("rect",{x:L-10,y:Ht-3,width:gw+20,height:3,fill:ink,opacity:.5},svg);
-  const gl=el("text",{x:L+gw/2,y:gy+gH/2+3,"text-anchor":"middle","font-size":10,fill:"var(--muted)","letter-spacing":"1"},svg);gl.textContent="LOBBY · RETAIL";
-}
+/* ---------------------------------------------------------------- units picker (beside the open unit) */
+let kfil="res";
+const KG=[["res","Reserved"],["avail","Available"],["sold","Sold"]];
+function holdLeft(u){return Math.max(0,Math.min(1,(u.exp-Date.now())/(P.hold*24*H)))}
+function drawPicker(){
+  $("kf").innerHTML=KG.map(([k,l])=>`<button data-k="${k}" class="${k===kfil?"on":""}">${l} <span class="num">${units.filter(u=>u.st===k).length}</span></button>`).join("");
+  $("kf").querySelectorAll("button").forEach(b=>b.onclick=()=>{kfil=b.dataset.k;drawPicker()});
+  let rows=units.filter(u=>u.st===kfil);
+  rows=kfil==="res"?rows.sort((a,b)=>a.exp-b.exp):kfil==="sold"?rows.reverse():rows;
+  $("kl").innerHTML=rows.length?rows.map(u=>{const on=u.id===selId?" on":"";
+    if(u.st==="res")return `<button class="ki${on}" data-id="${u.id}"><b class="num">${u.id}</b><span class="r num" data-kleft="${u.id}">${left(u)}</span><span class="m">${esc(u.buyer)}</span><span class="s res">${u.sent?"Contract sent":"Reserved"}</span><span class="bar"><i data-kbar="${u.id}" style="width:${(holdLeft(u)*100).toFixed(1)}%"></i></span></button>`;
+    if(u.st==="sold")return `<button class="ki${on}" data-id="${u.id}"><b class="num">${u.id}</b><span class="r num">${money(price(u))}</span><span class="m">${esc(u.buyer)}</span><span class="s">Signed</span></button>`;
+    return `<button class="ki${on}" data-id="${u.id}"><b class="num">${u.id}</b><span class="r num">${money(price(u))}</span><span class="m num">${u.m2} m² · floor ${u.f}</span><span class="s">${FACE[(u.k-1)%8]}</span></button>`}).join("")
+    :`<div class="kempty">No ${KG.find(g=>g[0]===kfil)[1].toLowerCase()} units.</div>`;
+  $("kl").querySelectorAll(".ki").forEach(r=>r.onclick=()=>pick(r.dataset.id));
+  $("nunits").textContent=N;$("nbuyers").textContent=units.filter(u=>u.st!=="avail").length}
 
 /* ---------------------------------------------------------------- threshold + pace */
 const rl=$("ruler");rl.style.setProperty("--n",N);for(let i=0;i<N;i++)rl.appendChild(document.createElement("i"));
@@ -432,7 +458,7 @@ function placeMark(){const c=rl.children,r=rl.getBoundingClientRect(),sold=units
 const PACE=[2,4,3,5,3,2,4,6,3],FORE=[2,2,1];
 function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);return Math.ceil(((t-Date.UTC(t.getUTCFullYear(),0,1))/864e5+1)/7)}
 function drawPace(){const pc=$("pace"),now=[...PACE];now[8]+=extra;pc.innerHTML="";
-  [...now,...FORE].forEach((n,i)=>{const w=document.createElement("div");w.className="wk"+(i>=9?" f":"");for(let j=0;j<Math.min(n,9);j++)w.appendChild(document.createElement("i"));pc.appendChild(w)});
+  [...now,...FORE].forEach((n,i)=>{const w=document.createElement("div");w.className="wk"+(i>=9?" f":"");w.style.setProperty("--h",(n/Math.max(...now,...FORE,1)*100).toFixed(1)+"%");for(let j=0;j<Math.min(n,9);j++)w.appendChild(document.createElement("i"));pc.appendChild(w)});
   const avg=now.reduce((a,b)=>a+b,0)/now.length,sold=units.filter(u=>u.st==="sold").length,need=TH-sold;
   const pn=document.querySelectorAll(".pnote .v");
   pn[0].textContent=need<=0?"Reached":new Date(Date.now()+need/avg*7*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
@@ -450,7 +476,7 @@ function render(){
   sv[1].innerHTML=`${Math.floor(ppm/1000)},<span class="dim">${String(ppm%1000).padStart(3,"0")}</span>`;
   sv[2].innerHTML=`${soon} <span class="dim">in 72 h</span>`;
   [...rl.children].forEach((c,i)=>{c.style.background=i<sold.length?"var(--sold)":i<sold.length+res.length?"var(--reserved)":""});
-  placeMark();drawFacade();drawPace();card();if(view!=="dash")drawList();
+  placeMark();drawPicker();drawPace();card();if(view!=="dash")drawList();
 }
 function card(){const u=cur(),st=$("ustate"),b=$("ubtn"),b2=$("ubtn2");
   $("uid").textContent=u.id;st.className="state"+(u.st==="sold"?" sold":u.st==="avail"?" free":"");st.textContent=stName(u);
@@ -474,7 +500,7 @@ $("dcancel").onclick=()=>dlg.close();
 $("rform").onsubmit=e=>{const n=$("dname").value.trim();if(!n||!$("dunit").value){e.preventDefault();return}reserve($("dunit").value,n,$("dmail").value.trim());setView("dash")};
 
 /* ---------------------------------------------------------------- units and buyers lists */
-const nav=[...document.querySelectorAll(".nav a")];nav.slice(3).forEach(a=>a.remove());
+const nav=[...document.querySelectorAll(".tabs a")];
 const VIEWS=["dash","units","buyers"],TITLES={dash:"Pre-sales",units:"Units",buyers:"Buyers"};
 nav.slice(0,3).forEach((a,i)=>{a.href="#"+VIEWS[i];a.onclick=e=>{e.preventDefault();setView(VIEWS[i])}});
 function setView(v){view=v;filter="all";nav.slice(0,3).forEach((a,i)=>a.classList.toggle("on",VIEWS[i]===v));$("vtitle").textContent=TITLES[v];
@@ -526,16 +552,17 @@ let planNow="";
 function loadPlan(k){if(planNow===k)return;planNow=k;document.getElementById("plan").innerHTML=planSVG(PLANS[k])}
 
 /* ---------------------------------------------------------------- start */
-$("pname").textContent=P.name;$("pmeta").textContent=`${N} units · ${F} floors`;$("bname").textContent=P.name;document.title="Pre-sales · "+P.name;
+$("pname").textContent=P.name;$("pmeta").textContent=`${N} units · ${F} floors`;document.title="Pre-sales · "+P.name;
 $("reset").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}selId=null;load();save();render()};
 addEventListener("storage",e=>{if(e.key===KEY){load();render()}});
-addEventListener("resize",()=>{placeMark();drawFacade()});
+addEventListener("resize",placeMark);
 load();save();render();
-setInterval(()=>{expire();tick();document.querySelectorAll("[data-left]").forEach(e=>{const u=byId(e.dataset.left);if(u&&u.st==="res")e.textContent="Expires in "+left(u)})},1000);
+setInterval(()=>{expire();tick();document.querySelectorAll("[data-left]").forEach(e=>{const u=byId(e.dataset.left);if(u&&u.st==="res")e.textContent="Expires in "+left(u)});
+  document.querySelectorAll("[data-kleft]").forEach(e=>{const u=byId(e.dataset.kleft);if(u&&u.st==="res")e.textContent=left(u)});
+  document.querySelectorAll("[data-kbar]").forEach(e=>{const u=byId(e.dataset.kbar);if(u&&u.st==="res")e.style.width=(holdLeft(u)*100).toFixed(1)+"%"})},1000);
 const intro=qs.get("still")!=="1";
 if(intro&&window.gsap){
   gsap.from(".grid .panel",{opacity:0,y:12,duration:.7,stagger:.08,ease:"power3.out"});
-  gsap.from(".win",{opacity:0,duration:.35,stagger:{each:.018,from:"end"},ease:"power1.out",delay:.4});
   gsap.from("#ruler i",{scaleY:0,transformOrigin:"bottom",duration:.4,stagger:.01,ease:"power2.out",delay:.4});
 }
 setTimeout(()=>window.__ready=true,intro?2600:300);
